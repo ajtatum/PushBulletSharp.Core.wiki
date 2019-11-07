@@ -1,0 +1,13 @@
+##### PushResponse
+- **iden** `string`
+- **sender_email_normalized** `string`
+- **receiver_iden** `string`
+- **receiver_email_normalized** `string`
+- **dismissed** `bool`
+- **receiver_email** `string`
+- **type** `string`
+- **active** `bool`
+- **sender_iden** `string`
+- **created** `string`
+- **modified** `string`
+- **sender_email** `string`
