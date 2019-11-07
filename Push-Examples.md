@@ -9,7 +9,7 @@ You can push to a single client if you know the `device_iden`.
 PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-var devices = client.CurrentUsersDevices();
+var devices = await client.CurrentUsersDevices();
 
 var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
@@ -22,7 +22,7 @@ if (device != null)
         Body = "This is a test from my C# wrapper."
     };
 
-    PushResponse response = client.PushNote(request);
+    PushResponse response = await client.PushNote(request);
 }
 ```
 
@@ -31,7 +31,7 @@ Alternatively you can always push to all devices for the account by using an ema
 ```csharp
 PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
 
-var currentUserInformation = client.CurrentUsersInformation();
+var currentUserInformation = await client.CurrentUsersInformation();
 
 if (currentUserInformation != null)
 {
@@ -42,7 +42,7 @@ if (currentUserInformation != null)
             Body = "This is a test from my C# wrapper."
         };
     
-        PushResponse response = client.PushNote(request);
+        PushResponse response = await client.PushNote(request);
 }
 ```
 
@@ -52,7 +52,7 @@ if (currentUserInformation != null)
 PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-  var devices = client.CurrentUsersActiveDevices();
+  var devices = await client.CurrentUsersActiveDevices();
 
   var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
@@ -66,7 +66,7 @@ PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
           body = "Search the internet."
       };
 
-      PushResponse response = client.PushLink(request);
+      PushResponse response = await client.PushLink(request);
   }
 ```
 
@@ -76,7 +76,7 @@ PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
 PushBulletClient client = new PushBulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-var devices = Client.CurrentUsersDevices();
+var devices = await Client.CurrentUsersDevices();
 
 var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
@@ -91,6 +91,6 @@ using(var fileStream = new FileStream(@"c:\daftpunk.png", FileMode.Open, FileAcc
         body = "Work It Harder\r\nMake It Better\r\nDo It Faster"
     };
         
-    var response = client.PushFile(request);
+    var response = await client.PushFile(request);
 }
 ```
